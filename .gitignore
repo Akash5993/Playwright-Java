@@ -1,0 +1,10 @@
+# Maven build output, reports, traces and failure screenshots
+target/
+
+# Playwright MCP exploration notes (not part of the framework)
+.playwright-mcp/
+
+# IDE files
+.vscode/
+.idea/
+*.iml

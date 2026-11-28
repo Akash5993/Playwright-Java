@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- parallel="classes": each test class runs on its own thread, and all of that class's
+     methods (plus its @BeforeClass/@AfterClass) stay on that thread.
+     That matches the browser lifecycle in BaseTest: one Browser per class, kept in a ThreadLocal
+     by PlaywrightManager, with a fresh BrowserContext + Page per test method.
+     (The Selenium framework uses parallel="methods" because it opens a new browser per test.) -->
+<!-- ScreenshotListener is registered with @Listeners on BaseTest, not here, so it also works
+     with mvn test -Dtest=... (which bypasses this file) and is never registered twice. -->
+<suite name="Playwright UI Suite" parallel="classes" thread-count="3">
+    <test name="UI Tests">
+        <packages>
+            <package name="com.ui.tests"/>
+        </packages>
+    </test>
+</suite>
