@@ -11,7 +11,7 @@ and the mistakes the AI made that review caught.
 | **1. Explore** | Walked the whole app in a real browser through Playwright MCP: three login cases plus empty fields, product list, add to cart, cart, both checkout steps, order confirmation, product detail page. Recorded a `data-test` locator for every element used, the exact error messages, the prices, and the checkout totals for Backpack + Onesie ($37.98 / $3.04 / $41.02). Proposed 8 scenarios; approved unchanged. |
 | **2. Framework** | First a JUnit 5 skeleton. Then, at the user's request, rebuilt to mirror the user's Selenium + TestNG framework (`C:\Users\akash\UI Automation`): ConfigReader, BrowserFactory, PlaywrightManager, BasePage, HeaderComponent, 6 page objects, model enums/record, BaseTest, ScreenshotListener, testng.xml, Jenkinsfile, GitHub Actions workflow. Checked with temporary tests (since deleted). |
 | **3. Tests** | `TestData` plus 4 test classes covering the 8 scenarios in 10 test runs, all passing. Two small page object additions (`activeSortOption()`, `SortOption.label()`). Review round: listener moved to `@Listeners`, mutation checks, cart order verified. |
-| **4. Docs** | Git repository, `README.md`, this report. No framework or test code changed. |
+| **4. Docs** | Git repository, `README.md`, this report. No framework or test code changed. Pushed to https://github.com/Akash5993/Playwright-Java, where the first GitHub Actions run passed (check 9). |
 
 ## 2. Decisions and their reasons
 
@@ -56,6 +56,7 @@ Every change made for a check was reverted, and every temporary test deleted.
 | 6 | **Cart order:** Backpack then Onesie, and Onesie then Backpack | The cart followed the add order both times, so the ordered check was kept and marked as verified. |
 | 7 | Phase 4: headed run, `-DbaseUrl` override, both trace viewer commands | Headed run passed. A wrong host made the login time out, which shows the override is read. `mvn exec:java ... show-trace --help` and `npx playwright@1.49.0 show-trace --help` both work. |
 | 8 | Final full run | `mvn test`: 10 tests, 0 failures. No `Thread.sleep` or hard waits in the code, no assertions in `src/main`. |
+| 9 | First GitHub Actions run, after the push to GitHub ([run 46141301023](https://github.com/Akash5993/Playwright-Java/actions/runs/46141301023)) | Passed in about 1 min 10 s on ubuntu-latest. The log shows `Tests run: 10, Failures: 0`, so the tests really ran. The Linux browser install step worked as written. The `playwright-traces` (3.7 MB) and `test-reports` artifacts were uploaded; there was no screenshots artifact because nothing failed. |
 
 ## 4. AI mistakes caught in review
 
@@ -69,7 +70,8 @@ Every change made for a check was reverted, and every temporary test deleted.
 
 ## 5. Still not verified
 
-- **CI:** neither the Jenkinsfile nor the GitHub workflow has run on a real CI server.
+- **Jenkins:** the `Jenkinsfile` has never run on a Jenkins server. (GitHub Actions has: check 9.)
+- **Failure path on CI:** the GitHub workflow has only run green, so the failure-screenshots upload step (`if: failure()`) hasn't been exercised there yet.
 - **WebKit:** not run.
 - **Headed run:** passed, but nobody watched the window during the final checks.
 - **Browser download timeout:** the first run on this machine timed out downloading from `playwright.azureedge.net` but passed using cached browsers. A machine without cached browsers has not been tried.

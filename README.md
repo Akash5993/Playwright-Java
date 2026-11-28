@@ -1,5 +1,7 @@
 # UI Automation Framework: Playwright + Java + TestNG
 
+[![UI Tests](https://github.com/Akash5993/Playwright-Java/actions/workflows/ui-tests.yml/badge.svg)](https://github.com/Akash5993/Playwright-Java/actions/workflows/ui-tests.yml)
+
 A UI test automation framework for [saucedemo.com](https://www.saucedemo.com), built with Playwright for Java.
 It follows the same structure and design patterns as my Selenium + TestNG framework, so the two can be compared side by side.
 Every locator in it was observed in the real app (through the Playwright MCP browser) before any test was written.
@@ -160,13 +162,14 @@ Jenkinsfile, .github/workflows/         CI pipelines (see Known limitations)
 - **GitHub Actions** (`.github/workflows/ui-tests.yml`) runs on push and pull request to `main`:
   installs Chromium plus its Linux libraries, runs `mvn -B test -Dheadless=true`,
   and uploads the reports, traces and failure screenshots as artifacts.
+  The badge at the top shows the latest result.
 - **Jenkins** (`Jenkinsfile`) polls for commits every ~5 minutes, runs the same command, publishes the
   JUnit results, and archives traces and screenshots. Failed tests mark the build UNSTABLE, not FAILED.
 
 ## Known limitations
 
-- **CI has not been run on real CI yet.** Neither the Jenkinsfile nor the GitHub workflow has been executed.
-  The Linux browser install step in the workflow is the most likely to need adjusting.
+- **Jenkins has not been run yet.** The `Jenkinsfile` has never been executed on a Jenkins server.
+  (The GitHub Actions workflow has: its first run on 2026-11-28 passed all 10 tests.)
 - **WebKit has not been run.** Chromium (all tests) and Firefox (one test) have.
 - **First run can be slow.** On the first run on this machine, Playwright's browser download host
   (`playwright.azureedge.net`) timed out and the run took about 200 s. Later runs took about 20 s.
